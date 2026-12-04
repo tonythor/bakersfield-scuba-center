@@ -42,10 +42,8 @@ published). Keep anything private out of it.
       personal appointments off it.
 
 ### Finish the move
-- [ ] **Apply the GitHub settings** in [the section below](#github-and-pages-settings): branch rules, repository
-      features and Actions. Most aren't set yet.
-- [ ] **Verify the domain on GitHub** (account settings, not the repo). Not done yet: there's no
-      `_github-pages-challenge-tonythor` TXT record. See [below](#account-and-domain-safety).
+- [ ] **Account safety checks** (can't be checked from here): two-factor sign-in on GitHub and GoDaddy, and
+      auto-renew plus domain lock on at GoDaddy. See [Account and domain safety](#account-and-domain-safety).
 - [ ] **Search Console:** make sure `sitemap.xml` is submitted (Sitemaps → add `sitemap.xml`), then check
       back in a week for errors under *Pages*.
 - [ ] **Bing Webmaster Tools** (optional): sign in and import the site from Search Console.
@@ -65,8 +63,9 @@ published). Keep anything private out of it.
 
 ## GitHub and Pages settings
 
-What each setting should be. ✅ means it's already set that way (checked 2026-12-03). ⬜ means it still needs doing.
-Repository: `tonythor/bakersfieldscubacenter` (public; GitHub Pages on a free account requires that).
+What each setting should be. ✅ means it's already set that way (checked 2026-12-04). ⬜ means it still needs doing.
+Repository: `tonythor/bakersfield-scuba-center` (public; GitHub Pages on a free account requires that). It was
+renamed from `bakersfieldscubacenter`; GitHub forwards the old name, and the website address doesn't change.
 
 ### GitHub Pages (repo → Settings → Pages)
 | Setting | Value | |
@@ -91,7 +90,7 @@ Repository: `tonythor/bakersfieldscubacenter` (public; GitHub Pages on a free ac
 | AAAA | @ | 2606:50c0:8003::153 | ✅ |
 | CNAME | www | tonythor.github.io | ✅ |
 | TXT | @ | `google-site-verification=…` (Search Console; leave it) | ✅ |
-| TXT | `_github-pages-challenge-tonythor` | the code GitHub gives you when verifying the domain | ⬜ |
+| TXT | `_github-pages-challenge-tonythor` | GitHub domain verification code; leave it | ✅ |
 
 No old Website Builder `A` records (76.223.105.230, 13.248.243.5). Email isn't affected: the shop uses Gmail.
 
@@ -101,14 +100,14 @@ has passed the site check.
 
 | Setting | Value | |
 |---|---|---|
-| Ruleset name / Enforcement | `protect main` / **Active** | ⬜ |
-| Target branches | Default branch (`main`) | ⬜ |
-| Restrict deletions | On | ⬜ |
-| Block force pushes | On | ⬜ |
-| Require a pull request before merging | On. Required approvals: **0** (with one maintainer, GitHub won't let you approve your own pull request) | ⬜ |
-| Require status checks to pass | On: **`check`** (the "Site check" workflow). "Require branches to be up to date": on | ⬜ |
-| Require linear history | On (keeps history simple; pairs with squash merging) | ⬜ |
-| Bypass list | **Repository admin**, set to *For pull requests only*. You can merge your own PRs without an approval, but can't push straight to `main` | ⬜ |
+| Ruleset name / Enforcement | `ProtectMain` / **Active** | ✅ |
+| Target branches | `main` | ✅ |
+| Restrict deletions | On | ✅ |
+| Block force pushes | On | ✅ |
+| Require a pull request before merging | On. Required approvals: **0** (with one maintainer, GitHub won't let you approve your own pull request) | ✅ |
+| Require status checks to pass | On, with required check **`check`** (the job inside the "Site check" workflow; source GitHub Actions). "Require branches to be up to date" is optional | ✅ |
+| Require linear history | On (keeps history simple; works with squash merging) | ✅ |
+| Bypass list | Empty. With 0 required approvals you can still merge your own pull requests, and nobody, including you, can push straight to `main` | ✅ |
 
 Only people you add as collaborators can push to this repository; strangers never can. These rules also
 protect against your own accidental pushes.
@@ -129,34 +128,34 @@ git switch main && git pull
 | Setting | Value | Why | |
 |---|---|---|---|
 | Collaborators (Settings → Collaborators) | Only `tonythor`. Add people only by name | Nobody else can push | ✅ |
-| Issues | Off | A website doesn't need public bug reports or spam | ⬜ |
-| Wikis | Off | Not used; anyone signed in could edit a public wiki unless restricted | ⬜ |
-| Projects | Off | Not used | ⬜ |
+| Issues | Off | A website doesn't need public bug reports or spam | ✅ |
+| Wikis | Off | Not used; anyone signed in could edit a public wiki unless restricted | ✅ |
+| Projects | Off | Not used | ✅ |
 | Discussions | Off | Not used | ✅ |
 | Pull requests from outsiders | Allowed by GitHub on any public repo; they can't merge, and you can close them | — | ✅ |
-| Allow merge commits / rebase merging | Off | Squash only keeps one tidy commit per change | ⬜ |
+| Allow merge commits / rebase merging | Off | Squash only keeps one tidy commit per change | ✅ |
 | Allow squash merging | On | | ✅ |
-| Automatically delete head branches | On | Cleans up after each merged PR | ⬜ |
+| Automatically delete head branches | On | Cleans up after each merged PR | ✅ |
 | Temporary interaction limits (Settings → Moderation options) | Use only if strangers start spamming: *Limit to prior contributors* for up to 6 months | Emergency brake | — |
 
 ### GitHub Actions (repo → Settings → Actions → General)
 | Setting | Value | |
 |---|---|---|
-| Actions permissions | **Allow GitHub's own actions only** (the site check uses only `actions/checkout` and `actions/setup-python`) | ⬜ |
-| Fork pull request workflows | **Require approval for all external contributors**, so outsiders' pull requests can't run code | ⬜ |
+| Actions permissions | **Allow tonythor, and select non-tonythor, actions** → tick **Allow actions created by GitHub** (nothing else). The site check and the Pages build both use GitHub's own actions. *Not* "Allow tonythor actions only", which blocks them. "Require actions to be pinned to a full-length commit SHA": off | ✅ |
+| Fork pull request workflows | **Require approval for all external contributors**, so outsiders' pull requests can't run code | ✅ |
 | Workflow permissions | **Read** repository contents | ✅ |
 | Allow Actions to create and approve pull requests | Off | ✅ |
 
 ### Security (repo → Settings → Advanced Security)
 | Setting | Value | |
 |---|---|---|
-| Secret scanning + push protection | On (free for public repos; blocks accidentally pushing passwords or keys) | ⬜ |
+| Secret scanning + push protection | On (free for public repos; blocks accidentally pushing passwords or keys) | ✅ |
 | Private vulnerability reporting | Optional | — |
 
 ### Account and domain safety
 | Where | Setting | |
 |---|---|---|
-| GitHub → profile picture → Settings → Pages | **Verified domain** `bakersfieldscubacenter.com` (add the TXT record GitHub shows, then click Verify). Stops anyone else attaching the domain to their GitHub site | ⬜ |
+| GitHub → profile picture → Settings → Pages | **Verified domain** `bakersfieldscubacenter.com` (add the TXT record GitHub shows, then click Verify). Stops anyone else attaching the domain to their GitHub site. DNS record in place; make sure the page says **Verified** | ✅ |
 | GitHub → Settings → Password and authentication | Two-factor authentication on | ⬜ check |
 | GoDaddy → Domains → bakersfieldscubacenter.com | **Auto-renew on** (expires 2027-09-23) and **Domain lock on** (blocks transfers) | ⬜ check |
 | GoDaddy account | Two-step verification on. Contact email is one the shop still reads | ⬜ check |
@@ -187,6 +186,11 @@ Plain-language list of every change and correction, newest first, to go over wit
 - Old GoDaddy addresses (e.g. `/home`, `/admin-nitrox`, `/elaina-garcia`) forward to the right new pages.
 - Google Search Console is verified by a DNS record on the domain.
 - The automatic "Site check" (broken links, missing titles) passes on every push.
+- GitHub repository renamed to `bakersfield-scuba-center` and locked down: `main` can't be deleted or
+  force-pushed, every change goes through a pull request that must pass the site check, squash merges only,
+  Issues/Wiki/Projects off, only GitHub's own Actions allowed, outsiders' workflows need approval, and secret
+  scanning is on.
+- Domain verified on GitHub (DNS record added), so nobody else can attach it to their own GitHub site.
 
 #### Facebook
 - **Added the shop's Facebook page** (facebook.com/bakersfieldscuba) to every page's footer and the
