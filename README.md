@@ -20,7 +20,7 @@ updates in about a minute.
 | `_layout/` | The shared header (menu) and footer, copied into every page by `make layout`. | no |
 | `_seo/` | **The SEO control panel.** `seo.json` holds every page title, description and Google business data. `STRATEGY.md` is the plan. | no |
 | `_scripts/` | The small Python tools behind the `make` commands (standard library only). | no |
-| **`_migration.md`** | **Start here.** To-do list, things to double-check with the shop, step-by-step deploy instructions, and the list of every change made. | no |
+| **`_migration.md`** | **Start here.** To-do list, the correct GitHub/Pages/DNS settings, and the list of everything done. | no |
 | `_redirects`, `.htaccess` | Redirect rules for Netlify/Cloudflare or Apache, in case the site ever moves hosts. **Generated.** | no |
 
 Anything in a folder starting with `_` is never published (`_config.yml` controls this).
@@ -69,20 +69,26 @@ bookmarks follow it. Then run `make build`.
 - `formEndpoint`: a [Formspree](https://formspree.io) form URL, so the sign-up form sends directly.
   While it's empty, the form opens the visitor's email app with the message filled in.
 
-**Publish:**
+**Publish:** changes go live a minute after they reach `main`. With the branch rules from
+`_migration.md` turned on, every change goes through a pull request:
 ```
+git switch -c dry-suit-dates             # a branch for the change
 make build
 git add -A
 git commit -m "Update dry suit course dates"
-git push
+git push -u origin dry-suit-dates
+gh pr create --fill                      # or open the pull request on github.com
+gh pr merge --squash --delete-branch     # once the "Site check" is green
+git switch main && git pull
 ```
-GitHub checks every push (the "Site check" action). A red ✗ on a commit means `make build` wasn't
-run or a link is broken. The site still publishes, but fix it.
+The "Site check" runs on every pull request. A red ✗ means `make build` wasn't run or a link is
+broken: fix it on the same branch and push again.
 
-## Going live
+## Hosting
 
-Step-by-step deploy instructions (GitHub Pages, GoDaddy DNS, Google Search Console) are in
-[`_migration.md`](_migration.md#3-deploy-step-by-step), along with the to-do list and the change list.
+The site is live on GitHub Pages at https://bakersfieldscubacenter.com, with the domain still registered
+at GoDaddy. Every setting (Pages, DNS records, branch rules, security) is listed in
+[`_migration.md`](_migration.md#github-and-pages-settings).
 
 ## Moving hosts later
 
