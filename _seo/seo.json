@@ -1,0 +1,410 @@
+{
+  "site": {
+    "name": "Bakersfield Scuba Center",
+    "base_url": "https://bakersfieldscubacenter.com",
+    "clean_urls": true,
+    "redirect_stubs": true,
+    "default_image": "images/bakersfield-scuba-center-share.jpg",
+    "logo": "images/bakersfield-scuba-center-logo.jpg",
+    "locale": "en_US",
+    "theme_color": "#0b2f4a",
+    "geo_meta": true,
+    "verification": {
+      "google": "",
+      "bing": ""
+    },
+    "analytics": {
+      "ga4_measurement_id": ""
+    },
+    "robots_extra": []
+  },
+
+  "business": {
+    "type": ["LocalBusiness", "SportingGoodsStore"],
+    "name": "Bakersfield Scuba Center",
+    "description": "Family owned PADI 5-Star Instructor Development Center in Bakersfield, California offering scuba lessons and certification for every level, dive gear and service, and group dive trips.",
+    "telephone": "+1-661-324-3337",
+    "email": "bakersfieldscuba@gmail.com",
+    "address": {
+      "streetAddress": "1918 G St",
+      "addressLocality": "Bakersfield",
+      "addressRegion": "CA",
+      "postalCode": "93301",
+      "addressCountry": "US"
+    },
+    "geo": { "latitude": 35.37691, "longitude": -119.02217 },
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Bakersfield+Scuba+Center+1918+G+St+Bakersfield+CA+93301",
+    "hours": [
+      { "days": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:00", "closes": "18:00" }
+    ],
+    "area_served": ["Bakersfield", "Kern County", "Central Valley", "Oildale", "Shafter", "Delano", "Tehachapi", "Taft", "Arvin", "Wasco"],
+    "founding_date": "2011",
+    "price_range": "",
+    "images": [
+      "images/bakersfield-scuba-center-share.jpg",
+      "images/bakersfield-scuba-group-dive-boat-channel-islands.jpg",
+      "images/bakersfield-advanced-open-water-class.jpg"
+    ],
+    "same_as": [
+      "https://www.facebook.com/bakersfieldscuba",
+      "https://www.padi.com/dive-center/united-states-of-america-usa/bakersfield-scuba-center-2/"
+    ],
+    "knows_about": ["Scuba diving", "PADI scuba certification", "Technical diving", "Sidemount diving", "Rebreather diving", "Scuba equipment"],
+    "member_of": { "@type": "Organization", "name": "PADI", "url": "https://www.padi.com/" }
+  },
+
+  "pages": {
+    "index": {
+      "title": "Bakersfield Scuba Center | Scuba Classes & Dive Shop",
+      "description": "Family owned PADI 5-Star dive shop in Bakersfield, CA. Scuba lessons and certification for every level, dive gear and group dive trips. (661) 324-3337.",
+      "priority": 1.0,
+      "include_business": true,
+      "target": ["bakersfield scuba", "scuba diving bakersfield", "dive shop bakersfield", "scuba lessons bakersfield"]
+    },
+    "courses": {
+      "title": "Scuba Courses in Bakersfield, CA | Bakersfield Scuba Center",
+      "description": "Every PADI scuba course in Bakersfield: Discover Scuba, Open Water, Advanced, Rescue, specialties, Divemaster, Instructor (IDC) and technical diving.",
+      "schema": "CollectionPage",
+      "priority": 0.9,
+      "target": ["scuba classes bakersfield", "padi courses bakersfield"]
+    },
+    "padi-discover-scuba": {
+      "title": "Try Scuba Diving in Bakersfield | PADI Discover Scuba",
+      "description": "Try scuba diving in Bakersfield with a PADI Discover Scuba experience. Take your first breaths underwater in a pool with a PADI Pro. No experience needed.",
+      "image": "images/padi-discover-scuba-diving.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Discover Scuba Diving" },
+      "priority": 0.8,
+      "target": ["try scuba bakersfield", "discover scuba bakersfield"]
+    },
+    "padi-open-water-course": {
+      "title": "Scuba Certification in Bakersfield | PADI Open Water Course",
+      "description": "Get scuba certified in Bakersfield, CA. The PADI Open Water Diver course: eLearning, pool training and four ocean dives. Ages 10+. Sign up today.",
+      "image": "images/bakersfield-open-water-scuba-class-on-boat.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Open Water Diver", "educationalCredentialAwarded": "PADI Open Water Diver certification", "coursePrerequisites": "At least 10 years old, able to swim, in good physical health" },
+      "priority": 0.9,
+      "target": ["scuba certification bakersfield", "learn to scuba dive bakersfield", "open water certification bakersfield"]
+    },
+    "padi-reactivate-scuba-refresher": {
+      "title": "Scuba Refresher Course in Bakersfield | PADI ReActivate",
+      "description": "Haven't been diving in a while? Refresh your scuba skills in Bakersfield with PADI ReActivate: quick eLearning, an optional pool session and a new card.",
+      "image": "images/padi-reactivate-scuba-refresher.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI ReActivate Scuba Refresher" },
+      "priority": 0.7,
+      "target": ["scuba refresher bakersfield"]
+    },
+    "padi-advanced-course": {
+      "title": "PADI Advanced Open Water Course | Bakersfield Scuba Center",
+      "description": "Take the PADI Advanced Open Water course in Bakersfield. Five adventure dives including deep and navigation, plus three specialties of your choice.",
+      "image": "images/bakersfield-advanced-open-water-class.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Advanced Open Water Diver", "coursePrerequisites": "PADI (Junior) Open Water Diver or qualifying certification; minimum age 12 (10-11 for Junior Adventure Diver)" },
+      "priority": 0.8,
+      "target": ["advanced open water bakersfield"]
+    },
+    "padi-rescue-course": {
+      "title": "PADI Rescue Diver Course in Bakersfield | Bakersfield Scuba",
+      "description": "Become a PADI Rescue Diver in Bakersfield. Learn to prevent and manage dive emergencies, help other divers and dive with real confidence.",
+      "image": "images/rescue-diver-training-underwater.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Rescue Diver" },
+      "priority": 0.8,
+      "target": ["rescue diver course bakersfield"]
+    },
+    "master-scuba-diver": {
+      "title": "PADI Master Scuba Diver Rating | Bakersfield Scuba Center",
+      "description": "Earn the black belt of recreational diving. Your path to PADI Master Scuba Diver in Bakersfield: Open Water, Advanced, Rescue, five specialties, 50 dives.",
+      "image": "images/master-scuba-diver-reef.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Master Scuba Diver" },
+      "priority": 0.6
+    },
+    "list-of-specialties": {
+      "title": "PADI Specialty Courses in Bakersfield | Bakersfield Scuba",
+      "description": "PADI specialty courses in Bakersfield: nitrox, dry suit, deep, wreck, night, photography, sidemount and 20+ more. Find the kind of diving you love.",
+      "image": "images/deep-diver.jpg",
+      "schema": "CollectionPage",
+      "priority": 0.8,
+      "target": ["scuba specialty courses bakersfield", "nitrox class bakersfield"]
+    },
+    "1st-aid-certifications": {
+      "title": "CPR & First Aid Classes in Bakersfield | EFR Certification",
+      "description": "Emergency First Response CPR, AED and first aid classes in Bakersfield for divers and non-divers, including Care for Children and refresher courses.",
+      "image": "images/efr-primary-care-cpr.jpg",
+      "schema": "Course",
+      "course": { "name": "Emergency First Response (EFR) CPR, AED and First Aid" },
+      "priority": 0.7,
+      "target": ["cpr class bakersfield", "first aid certification bakersfield"]
+    },
+    "padi-divemaster-course": {
+      "title": "PADI Divemaster Course in Bakersfield | Bakersfield Scuba",
+      "description": "Go pro with the PADI Divemaster course in Bakersfield. Requirements: age 18, Advanced and Rescue Diver, 40 logged dives and current CPR/first aid.",
+      "image": "images/bakersfield-scuba-divers-catalina.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Divemaster", "coursePrerequisites": "Age 18+, PADI Advanced Open Water and Rescue Diver, 40 logged dives, EFR CPR/First Aid within 24 months, physician medical clearance within 12 months" },
+      "priority": 0.7,
+      "target": ["divemaster course bakersfield"]
+    },
+    "padi-ow-scuba-instructor": {
+      "title": "PADI Instructor Course (IDC) in Bakersfield | 5-Star IDC",
+      "description": "Become a PADI Open Water Scuba Instructor at Bakersfield's PADI 5-Star Instructor Development Center. Assistant Instructor and OWSI programs.",
+      "image": "images/padi-instructor-development-course.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Instructor Development Course (IDC)" },
+      "priority": 0.7,
+      "target": ["padi idc california", "scuba instructor course central valley"]
+    },
+    "padi-tec-40": {
+      "title": "PADI Tec 40 Technical Diving Course | Bakersfield Scuba",
+      "description": "Start technical diving in Bakersfield with PADI Tec 40: limited decompression diving to 40 meters/130 feet. Prerequisites and course details.",
+      "image": "images/padi-tecrec-course-path.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec 40" },
+      "priority": 0.6,
+      "target": ["technical diving bakersfield"]
+    },
+    "padi-tec-45": {
+      "title": "PADI Tec 45 Course | Technical Diving in Bakersfield",
+      "description": "PADI Tec 45 in Bakersfield: repetitive decompression dives to 45 meters/145 feet using a stage cylinder. Part 2 of the PADI Tec Deep Diver program.",
+      "image": "images/technical-diver-trimix-stages.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec 45" },
+      "priority": 0.5
+    },
+    "padi-tec-50": {
+      "title": "PADI Tec 50 Course | Technical Diving in Bakersfield",
+      "description": "PADI Tec 50 in Bakersfield: dive to 50 meters/165 feet with accelerated decompression on up to two gases. The final part of PADI Tec Deep Diver.",
+      "image": "images/technical-diver-tec-50.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec 50" },
+      "priority": 0.5
+    },
+    "padi-tec-sidemount-diver": {
+      "title": "Sidemount Diving Course in Bakersfield | PADI Tec Sidemount",
+      "description": "Learn sidemount diving in Bakersfield. PADI Sidemount and Tec Sidemount courses, plus how to choose and care for a sidemount rig.",
+      "image": "images/sidemount-diver.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec Sidemount Diver" },
+      "priority": 0.6,
+      "target": ["sidemount course california"]
+    },
+    "tec-trimix-65": {
+      "title": "PADI Tec Trimix 65 Course | Bakersfield Scuba Center",
+      "description": "Extend your depth range with helium. PADI Tec Trimix 65 teaches trimix diving to 65 meters/210 feet. Prerequisites, topics and how to get started.",
+      "image": "images/technical-diver-trimix-stages.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec Trimix 65" },
+      "priority": 0.5
+    },
+    "padi-tec-trimix-course": {
+      "title": "PADI Tec Trimix Diver Course | Bakersfield Scuba Center",
+      "description": "The outer edge of technical diving: PADI Tec Trimix with dives to 90 meters/300 feet and up to four deco cylinders. Prerequisites and details.",
+      "image": "images/technical-diver-tec-50.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Tec Trimix Diver" },
+      "priority": 0.5
+    },
+    "rebreather": {
+      "title": "Rebreather Diving Course in Bakersfield | PADI Rebreather",
+      "description": "Dive longer with no bubbles. The PADI Rebreather Diver course in Bakersfield introduces Type R rebreathers to 18 meters/60 feet over six dives.",
+      "image": "images/rebreather-divers.jpg",
+      "schema": "Course",
+      "course": { "name": "PADI Rebreather Diver" },
+      "priority": 0.6
+    },
+    "specialty-altitude-diver": {
+      "title": "Altitude Diver Course | PADI Specialty in Bakersfield",
+      "description": "Dive mountain lakes safely. The PADI Altitude Diver specialty covers dive planning and computer settings above 1,000 feet. Ages 10+, two dives.",
+      "image": "images/altitude-diver.jpg", "schema": "Course", "course": { "name": "PADI Altitude Diver" }, "priority": 0.5
+    },
+    "specialty-aware-shark-conservation": {
+      "title": "AWARE Shark Conservation Course | Bakersfield Scuba",
+      "description": "Learn why sharks matter and how to protect them in the PADI AWARE Shark Conservation specialty course in Bakersfield. Ages 12+, two dives.",
+      "image": "images/aware-shark-conservation.jpg", "schema": "Course", "course": { "name": "PADI AWARE Shark Conservation Diver" }, "priority": 0.5
+    },
+    "specialty-boat-diver": {
+      "title": "PADI Boat Diver Specialty Course | Bakersfield Scuba",
+      "description": "Dive confidently from any boat. The PADI Boat Diver specialty covers entries, exits, current lines, etiquette and seasickness. Ages 10+, two dives.",
+      "image": "images/boat-diver.jpg", "schema": "Course", "course": { "name": "PADI Boat Diver" }, "priority": 0.5
+    },
+    "specialty-coral-reef-conservation": {
+      "title": "Coral Reef Conservation Course | Bakersfield Scuba Center",
+      "description": "Learn how coral reefs work, why they're in trouble and how you can help. PADI Coral Reef Conservation: no dives, no age limit, open to everyone.",
+      "image": "images/coral-reef-conservation.jpg", "schema": "Course", "course": { "name": "PADI Coral Reef Conservation" }, "priority": 0.4
+    },
+    "specialty-deep-diver": {
+      "title": "PADI Deep Diver Course in Bakersfield | Dive to 130 Feet",
+      "description": "Learn to plan deep dives, manage gas and handle narcosis to 40 meters/130 feet in the PADI Deep Diver specialty course in Bakersfield. Four dives.",
+      "image": "images/deep-diver.jpg", "schema": "Course", "course": { "name": "PADI Deep Diver" }, "priority": 0.6
+    },
+    "specialty-dsmb-diver": {
+      "title": "DSMB Diver Course (Surface Marker Buoy) | Bakersfield Scuba",
+      "description": "Learn to deploy a delayed surface marker buoy so boats know where you are. PADI DSMB Diver specialty in Bakersfield. Ages 12+, two dives.",
+      "image": "images/dsmb-diver.jpg", "schema": "Course", "course": { "name": "PADI Delayed Surface Marker Buoy Diver" }, "priority": 0.4
+    },
+    "specialty-underwater-photographer": {
+      "title": "Underwater Photography Course in Bakersfield | PADI",
+      "description": "Take underwater photos you'll be proud of. The PADI Digital Underwater Photographer course covers strobes, composition and backscatter. Ages 10+.",
+      "image": "images/underwater-photographer.jpg", "schema": "Course", "course": { "name": "PADI Digital Underwater Photographer" }, "priority": 0.5
+    },
+    "specialty-dive-against-debris": {
+      "title": "Dive Against Debris Specialty Course | Bakersfield Scuba",
+      "description": "Remove and report marine debris as a citizen scientist. The PADI Dive Against Debris specialty course in Bakersfield. Ages 10+, one day.",
+      "image": "images/dive-against-debris.jpg", "schema": "Course", "course": { "name": "PADI Dive Against Debris Diver" }, "priority": 0.4
+    },
+    "specialty-dpv-diver": {
+      "title": "Underwater Scooter (DPV) Diver Course | Bakersfield Scuba",
+      "description": "See more and swim less on an underwater scooter. The PADI Diver Propulsion Vehicle specialty: maneuvers, buddy riding and safety. Ages 12+.",
+      "image": "images/diver-propulsion-vehicle.jpg", "schema": "Course", "course": { "name": "PADI Diver Propulsion Vehicle Diver" }, "priority": 0.4
+    },
+    "specialty-drift-diver": {
+      "title": "PADI Drift Diver Specialty Course | Bakersfield Scuba",
+      "description": "Learn to dive in currents with confidence. The PADI Drift Diver specialty covers buoyancy, navigation, DSMBs and buddy contact. Ages 12+, two dives.",
+      "image": "images/drift-diver.jpg", "schema": "Course", "course": { "name": "PADI Drift Diver" }, "priority": 0.4
+    },
+    "specialty-dry-suit-diver": {
+      "title": "Dry Suit Diver Course in Bakersfield | PADI Specialty",
+      "description": "Stay warm in California's cool water. The PADI Dry Suit Diver course in Bakersfield covers buoyancy, weighting and care. Pool plus two ocean dives.",
+      "image": "images/dry-suit-diver.jpg", "schema": "Course", "course": { "name": "PADI Dry Suit Diver" }, "priority": 0.6,
+      "target": ["dry suit course bakersfield"]
+    },
+    "specialty-emergency-oxygen-provider": {
+      "title": "Emergency Oxygen Provider Course | Bakersfield Scuba",
+      "description": "Learn when and how to give emergency oxygen in a dive emergency. PADI Emergency Oxygen Provider in Bakersfield: one day, no dives, no age limit.",
+      "image": "images/emergency-oxygen-provider.jpg", "schema": "Course", "course": { "name": "PADI Emergency Oxygen Provider" }, "priority": 0.5
+    },
+    "specialty-enriched-air-nitrox": {
+      "title": "Nitrox Certification in Bakersfield | PADI Enriched Air",
+      "description": "Get nitrox certified in Bakersfield in as little as one day. PADI Enriched Air Diver means longer dives and shorter surface intervals. Ages 12+.",
+      "image": "images/enriched-air-nitrox-diver.jpg", "schema": "Course", "course": { "name": "PADI Enriched Air (Nitrox) Diver" }, "priority": 0.7,
+      "target": ["nitrox certification bakersfield", "enriched air course bakersfield"]
+    },
+    "specialty-equipment-specialist": {
+      "title": "PADI Equipment Specialist Course | Bakersfield Scuba",
+      "description": "Learn basic scuba gear repairs, maintenance and how your equipment works. The PADI Equipment Specialist course in Bakersfield. Ages 10+, one day.",
+      "image": "images/equipment-specialist.jpg", "schema": "Course", "course": { "name": "PADI Equipment Specialist" }, "priority": 0.4
+    },
+    "specialty-fish-identification": {
+      "title": "Fish Identification Specialty Course | Bakersfield Scuba",
+      "description": "Know what you're looking at underwater. The PADI Fish Identification specialty teaches fish families, survey techniques and more. Two dives.",
+      "image": "images/fish-identification.jpg", "schema": "Course", "course": { "name": "PADI Fish Identification" }, "priority": 0.4
+    },
+    "specialty-full-face-mask-diver": {
+      "title": "Full Face Mask Diver Course | PADI Specialty in Bakersfield",
+      "description": "Breathe through your nose, stay warmer and talk underwater. PADI Full Face Mask Diver specialty in Bakersfield. Ages 12+, pool plus two dives.",
+      "image": "images/full-face-mask-diver.jpg", "schema": "Course", "course": { "name": "PADI Full Face Mask Diver" }, "priority": 0.4
+    },
+    "conservation": {
+      "title": "Ocean Conservation for Divers | Bakersfield Scuba Center",
+      "description": "Sharks, coral reefs, marine debris and protected areas: how Bakersfield divers help protect the ocean with PADI AWARE, plus conservation courses.",
+      "image": "images/shark-in-blue-water.jpg",
+      "schema": "AboutPage",
+      "priority": 0.5
+    },
+    "aqua-vets": {
+      "title": "Aqua-Vets: Scuba Diving for Disabled Veterans | Bakersfield",
+      "description": "Aqua-Vets provides scuba certification and continued diving for disabled military veterans at no cost. Learn about the program and how to donate.",
+      "image": "images/aqua-vets-group-flag.jpg",
+      "schema": "AboutPage",
+      "priority": 0.6,
+      "target": ["scuba for veterans california"]
+    },
+    "sign-up-today": {
+      "title": "Contact Bakersfield Scuba Center | Sign Up for Scuba Classes",
+      "description": "Visit us at 1918 G Street, Bakersfield, CA or call (661) 324-3337. Open Tue–Fri 12–6, evenings and weekends by appointment. Send us a message.",
+      "schema": "ContactPage",
+      "include_business": true,
+      "priority": 0.9,
+      "target": ["bakersfield scuba center phone", "dive shop near me"]
+    },
+    "staff": {
+      "title": "Scuba Instructors in Bakersfield | Meet Our Team",
+      "description": "Meet the PADI instructors and divemasters at Bakersfield Scuba Center: patient, experienced local dive pros who teach every level of diving.",
+      "image": "images/stephen-henrie-padi-idc-staff-instructor.jpg",
+      "schema": "AboutPage",
+      "priority": 0.7,
+      "target": ["scuba instructor bakersfield"]
+    },
+    "peggy-henrie": {
+      "title": "Peggy Henrie, Owner | Bakersfield Scuba Center",
+      "description": "Meet Peggy Henrie, owner, store manager and PADI Assistant Instructor at Bakersfield Scuba Center, and the heart of Bakersfield's dive community.",
+      "image": "images/peggy-henrie-bakersfield-scuba-owner.jpg",
+      "schema": "Person",
+      "person": { "name": "Peggy Henrie", "jobTitle": "Owner & Store Manager", "credentials": ["PADI Assistant Instructor #316778"] },
+      "priority": 0.4
+    },
+    "stephen-henrie": {
+      "title": "Stephen Henrie, IDC Staff Instructor | Bakersfield Scuba",
+      "description": "Meet Steve Henrie, owner and lead instructor at Bakersfield Scuba Center. PADI IDC Staff Instructor diving since 1995, with 800+ students taught.",
+      "image": "images/stephen-henrie-padi-idc-staff-instructor.jpg",
+      "schema": "Person",
+      "person": { "name": "Stephen Henrie", "jobTitle": "Owner & Lead Instructor", "credentials": ["PADI IDC Staff Instructor #309421", "ScubaPro Certified Master Technician"] },
+      "priority": 0.5
+    },
+    "tony-fraser": {
+      "title": "Tony Fraser, PADI Instructor | Bakersfield Scuba Center",
+      "description": "Meet Tony Fraser, PADI Master Scuba Diver Trainer, Kern County Search and Rescue diver and 82nd Airborne veteran at Bakersfield Scuba Center.",
+      "image": "images/tony-fraser-padi-instructor.jpg",
+      "schema": "Person",
+      "person": { "name": "Tony Fraser", "jobTitle": "PADI Instructor", "credentials": ["PADI Master Scuba Diver Trainer #230153"] },
+      "priority": 0.4
+    },
+    "kenzo-lackey": {
+      "title": "Kenzo Lackey, PADI Divemaster | Bakersfield Scuba Center",
+      "description": "Meet Kenzo Lackey, PADI Divemaster and avid technical diver at Bakersfield Scuba Center. Stop by the shop and say hi.",
+      "image": "images/kenzo-lackey-padi-divemaster.jpg",
+      "schema": "Person",
+      "person": { "name": "Kenzo Lackey", "jobTitle": "Divemaster", "credentials": ["PADI Divemaster #574078"] },
+      "priority": 0.3
+    },
+    "fred-valov": {
+      "title": "Fred Valov, PADI Divemaster | Bakersfield Scuba Center",
+      "description": "Meet Fred Valov, PADI Divemaster and Kern County Fire Captain bringing 20+ years of emergency experience to every Bakersfield Scuba class.",
+      "image": "images/fred-valov-padi-divemaster.jpg",
+      "schema": "Person",
+      "person": { "name": "Fred Valov", "jobTitle": "Divemaster", "credentials": ["PADI Divemaster #566325"] },
+      "priority": 0.3
+    },
+    "404": {
+      "title": "Page Not Found | Bakersfield Scuba Center",
+      "description": "Sorry, we couldn't find that page. Browse our scuba courses, meet our instructors or contact Bakersfield Scuba Center at (661) 324-3337.",
+      "noindex": true
+    }
+  },
+
+  "redirects": {
+    "/elaina-garcia": "/staff",
+    "/home": "/",
+    "/padi-discover-scuba-2": "/padi-discover-scuba",
+    "/padi-re-activate-program-2": "/padi-reactivate-scuba-refresher",
+    "/peggy-henrie-1": "/peggy-henrie",
+    "/padi-tec-trimix-course-1": "/padi-tec-trimix-course",
+    "/admin-page": "/sign-up-today",
+    "/admin-aqua-vets": "/aqua-vets",
+    "/admin-page-altitude": "/specialty-altitude-diver",
+    "/admin-page-aware-shark": "/specialty-aware-shark-conservation",
+    "/admin-boat-diver": "/specialty-boat-diver",
+    "/admin-coral-reef-aware": "/specialty-coral-reef-conservation",
+    "/admin-deep-diver": "/specialty-deep-diver",
+    "/admin-dsmb": "/specialty-dsmb-diver",
+    "/admin-photography": "/specialty-underwater-photographer",
+    "/admin-dive-against-debris": "/specialty-dive-against-debris",
+    "/admin-dpv": "/specialty-dpv-diver",
+    "/admin-drift-diver": "/specialty-drift-diver",
+    "/admin-dry-suit": "/specialty-dry-suit-diver",
+    "/admin-emergency-o2": "/specialty-emergency-oxygen-provider",
+    "/admin-nitrox": "/specialty-enriched-air-nitrox",
+    "/admin-equipment-specialis": "/specialty-equipment-specialist",
+    "/admin-fish-id": "/specialty-fish-identification",
+    "/admin-full-facemask": "/specialty-full-face-mask-diver",
+    "/admin-multi-level": "/list-of-specialties",
+    "/specialty-multilevel-diver": "/list-of-specialties",
+    "/jason-harris": "/staff",
+    "/cari-meyer": "/staff",
+    "/johanna-hoyte": "/staff",
+    "/todd-mcbride": "/staff",
+    "/michael-heimer": "/staff"
+  }
+}

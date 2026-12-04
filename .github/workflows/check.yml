@@ -1,0 +1,25 @@
+# Runs the site audit (broken links, missing titles/descriptions, missing
+# images) on every push and pull request. GitHub Pages publishes the site
+# on its own; this check just puts a red X on a commit that broke something.
+name: Site check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Header/footer and images are in sync
+        run: |
+          python3 _scripts/sync_layout.py
+          git diff --exit-code -- '*.html' || { echo "::error::Pages are out of date. Run 'make build' and commit."; exit 1; }
+      - name: SEO audit
+        run: python3 _scripts/apply_seo.py --check

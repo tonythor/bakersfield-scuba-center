@@ -1,0 +1,11 @@
+# GitHub Pages settings. The site is plain HTML, so Jekyll only copies files.
+# Folders starting with "_" (tools, layout, SEO notes) are never published.
+# These files are also kept off the public site:
+exclude:
+  - README.md
+  - Makefile
+  - LICENSE
+  - .github
+  - .htaccess
+  - .gitignore
+  - .editorconfig
