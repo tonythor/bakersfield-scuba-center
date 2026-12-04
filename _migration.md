@@ -1,19 +1,18 @@
-# Migration notes: bakersfieldscubacenter.com
+# Website notes: bakersfieldscubacenter.com
 
-Everything about moving the shop's website off GoDaddy, in one place:
+The shop's website: what's left to do, how GitHub is set up, and everything done so far.
 
-1. [To do](#1-to-do): what's left, with checkboxes
-2. [Double check](#2-double-check-with-peggy-and-steve): things to confirm with Peggy and Steve
-3. [Deploy](#3-deploy-step-by-step): step-by-step instructions to go live
-4. [Change list](#4-change-list): everything changed or corrected on the website, newest first
+- [To do](#to-do): open items, at the top
+- [GitHub and Pages settings](#github-and-pages-settings): the correct settings, for reference
+- [Done](#done): everything finished, newest first
 
-When something gets done, tick or delete it in sections 1–2 and add a line to section 4.
-This file is in the GitHub repository but **not** on the website (files starting with `_` are never
-published). The repository is public, so keep anything private out of it.
+When something gets done, delete it from **To do** and add a line under **Done**.
+This file is in the public GitHub repository but **not** on the website (files starting with `_` are never
+published). Keep anything private out of it.
 
 ---
 
-## 1. To do
+## To do
 
 ### Needed from the shop
 - [ ] **Owner access to the Google listing** (business.google.com). The shop seems to have one, with about
@@ -26,21 +25,7 @@ published). The repository is public, so keep anything private out of it.
 - [ ] **Before cancelling GoDaddy:** copy any upcoming events out of the GoDaddy calendar, and export any
       contacts or form messages in the GoDaddy dashboard.
 
-### Going live
-- [ ] Deploy. See [section 3](#3-deploy-step-by-step).
-
-### Website ideas (next rounds)
-- [ ] "Review us on Google" buttons (needs the review link).
-- [ ] Contact form that sends directly instead of opening the visitor's email app (free Formspree
-      link in `js/main.js`).
-- [ ] Publish upcoming classes as text Google can read, with event data for search results, built from the calendar.
-- [ ] Trip pages (Catalina, Channel Islands, Bonaire…) with real photos.
-- [ ] Gear service page, for searches like "regulator service Bakersfield".
-
----
-
-## 2. Double check with Peggy and Steve
-
+### Double check with Peggy and Steve
 - [ ] **Business name and hours.** Other directories list the shop as **"Bakersfield SCUBA"** with hours
       **Mon–Fri 9–6, closed weekends**. The website says **"Bakersfield Scuba Center"**, **Tue–Fri 12–6, other days by
       appointment**. Which is right? Google ranks shops higher when name, address, phone and hours match
@@ -50,130 +35,158 @@ published). The repository is public, so keep anything private out of it.
       Tehachapi, Taft, Arvin and Wasco. Trim or add.
 - [ ] **New course page wording.** The DSMB page says the shop sells DSMBs and reels. The Dry Suit page says "talk to
       us about suit options for training". Is that accurate?
-- [ ] **Course prerequisites.** All were checked against the PADI Instructor Manual 2026 (details in section 4).
+- [ ] **Course prerequisites.** All were checked against the PADI Instructor Manual 2026 (see Done).
       Skim the list for anything the shop does differently.
-- [ ] **Removed from the site:** Elaina Garcia (no longer teaching) and the Multilevel Diver course (retired
-      by PADI). Is anyone or anything else out of date?
-- [ ] **Public calendar.** Everything on the bakersfieldscuba at gmail dot com calendar shows on the website, so keep
+- [ ] **Anyone or anything else out of date?** Elaina Garcia and the Multilevel Diver course were removed.
+- [ ] **Public calendar.** Everything on the shop's Google Calendar shows on the website, so keep
       personal appointments off it.
 
+### Finish the move
+- [ ] **Apply the GitHub settings** in [the section below](#github-and-pages-settings): branch rules, repository
+      features and Actions. Most aren't set yet.
+- [ ] **Verify the domain on GitHub** (account settings, not the repo). Not done yet: there's no
+      `_github-pages-challenge-tonythor` TXT record. See [below](#account-and-domain-safety).
+- [ ] **Search Console:** make sure `sitemap.xml` is submitted (Sitemaps → add `sitemap.xml`), then check
+      back in a week for errors under *Pages*.
+- [ ] **Bing Webmaster Tools** (optional): sign in and import the site from Search Console.
+- [ ] **Update the website link** on the Google listing, Facebook, the PADI Dive Shop Locator and Yelp to
+      `https://bakersfieldscubacenter.com`, with the same name, phone and hours everywhere.
+- [ ] **Cancel GoDaddy Website Builder** on or after **2026-12-17** (two weeks after going live), once the
+      GoDaddy events and contacts are saved. Cancel **Website Builder only**; keep the domain.
+
+### Website ideas (next rounds)
+- [ ] "Review us on Google" buttons (needs the review link).
+- [ ] Contact form that sends directly instead of opening the visitor's email app (free Formspree link in `js/main.js`).
+- [ ] Publish upcoming classes as text Google can read, with event data for search results, built from the calendar.
+- [ ] Trip pages (Catalina, Channel Islands, Bonaire…) with real photos.
+- [ ] Gear service page, for searches like "regulator service Bakersfield".
+
 ---
 
-## 3. Deploy, step by step
+## GitHub and Pages settings
 
-**The site is ready.** These steps put it live on GitHub Pages (free). Until step 6, the GoDaddy site
-stays live and nothing changes for customers.
+What each setting should be. ✅ means it's already set that way (checked 2026-12-03). ⬜ means it still needs doing.
+Repository: `tonythor/bakersfieldscubacenter` (public; GitHub Pages on a free account requires that).
 
-### What GoDaddy controls today
-
-| Thing | Where it is now | What happens |
+### GitHub Pages (repo → Settings → Pages)
+| Setting | Value | |
 |---|---|---|
-| Domain `bakersfieldscubacenter.com` | GoDaddy. Registered 2022-09-23, **expires 2027-09-23** | Stays at GoDaddy. Only the DNS records change. |
-| DNS | GoDaddy (`ns51/ns52.domaincontrol.com`) | Edit 9 records (step 6). |
-| Website | GoDaddy Website Builder | Replaced by this repository on GitHub Pages. |
-| Email | **Not GoDaddy**: Gmail (bakersfieldscuba at gmail dot com), no MX records | Nothing to do. |
-| Contact forms | GoDaddy's form service | The new form opens the visitor's email app. Optional Formspree later. |
-| Events calendar | Inside GoDaddy's builder | Replaced by the Google Calendar embed. Copy any GoDaddy-only events first. |
-| Analytics | GoDaddy's own only | Google Search Console (step 9). |
+| Source | Deploy from a branch | ✅ |
+| Branch / folder | `main` / `/ (root)` | ✅ |
+| Custom domain | `bakersfieldscubacenter.com` (**no** `www.`) | ✅ |
+| Enforce HTTPS | On | ✅ |
+| `CNAME` file in the repo | contains `bakersfieldscubacenter.com`; GitHub manages it, don't edit by hand | ✅ |
+| Environment `github-pages` (Settings → Environments) | Deployment branches: `main` only | ✅ |
 
-### Step 1: Commit and push (on this computer)
-```
-cd bakersfieldscubacenter
-make build          # refreshes every page and runs the check; should say "no problems found"
-git add -A
-git commit -m "New Bakersfield Scuba Center website"
-git push
-```
-On GitHub, the **Actions** tab should show a green ✓ for "Site check".
+### DNS at GoDaddy (My Products → bakersfieldscubacenter.com → DNS)
+| Type | Name | Value | |
+|---|---|---|---|
+| A | @ | 185.199.108.153 | ✅ |
+| A | @ | 185.199.109.153 | ✅ |
+| A | @ | 185.199.110.153 | ✅ |
+| A | @ | 185.199.111.153 | ✅ |
+| AAAA | @ | 2606:50c0:8000::153 | ✅ |
+| AAAA | @ | 2606:50c0:8001::153 | ✅ |
+| AAAA | @ | 2606:50c0:8002::153 | ✅ |
+| AAAA | @ | 2606:50c0:8003::153 | ✅ |
+| CNAME | www | tonythor.github.io | ✅ |
+| TXT | @ | `google-site-verification=…` (Search Console; leave it) | ✅ |
+| TXT | `_github-pages-challenge-tonythor` | the code GitHub gives you when verifying the domain | ⬜ |
 
-### Step 2: Turn on GitHub Pages
-GitHub → `tonythor/bakersfieldscubacenter` → **Settings → Pages**
-- *Source:* **Deploy from a branch**
-- *Branch:* **main**, folder **/ (root)** → **Save**
+No old Website Builder `A` records (76.223.105.230, 13.248.243.5). Email isn't affected: the shop uses Gmail.
 
-After a minute or two, the test site is at **https://tonythor.github.io/bakersfieldscubacenter/**.
+### Protect the `main` branch (repo → Settings → Rules → Rulesets → New branch ruleset)
+Everything on `main` goes live within a minute, so changes should come in through a pull request that
+has passed the site check.
 
-### Step 3: Test the test site
-- [ ] Home page, menus (on a phone too), a few course pages, the team page.
-- [ ] The phone number tap-to-call works on a phone.
-- [ ] The calendar shows on the home page.
-- [ ] The contact form opens an email with the message filled in.
-- [ ] Old addresses forward: add `/home`, `/admin-nitrox` and `/elaina-garcia` to the end of the test URL.
-
-### Step 4: Protect the domain on GitHub
-GitHub → your **profile picture → Settings → Pages** (account settings, not the repo) → **Add a domain** →
-`bakersfieldscubacenter.com`. GitHub shows a **TXT** record. Add it in GoDaddy DNS (step 6 shows where),
-then click **Verify**. After that, nobody else can attach the domain to their own GitHub site.
-
-### Step 5: Turn on auto-renew at GoDaddy
-GoDaddy → **My Products → Domains → bakersfieldscubacenter.com → Auto-renew: On**. It expires
-2027-09-23. The shop lost a domain once before, so don't let this one lapse.
-
-### Step 6: Point the domain at GitHub
-GoDaddy → **My Products → bakersfieldscubacenter.com → DNS**.
-1. **Delete** the existing `A` records for `@` (they point to the Website Builder: 76.223.105.230 and
-   13.248.243.5). If a `CNAME` for `www` exists, edit it instead of adding a new one.
-2. **Add** these:
-
-| Type | Name | Value |
+| Setting | Value | |
 |---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| AAAA | @ | 2606:50c0:8000::153 |
-| AAAA | @ | 2606:50c0:8001::153 |
-| AAAA | @ | 2606:50c0:8002::153 |
-| AAAA | @ | 2606:50c0:8003::153 |
-| CNAME | www | tonythor.github.io |
+| Ruleset name / Enforcement | `protect main` / **Active** | ⬜ |
+| Target branches | Default branch (`main`) | ⬜ |
+| Restrict deletions | On | ⬜ |
+| Block force pushes | On | ⬜ |
+| Require a pull request before merging | On. Required approvals: **0** (with one maintainer, GitHub won't let you approve your own pull request) | ⬜ |
+| Require status checks to pass | On: **`check`** (the "Site check" workflow). "Require branches to be up to date": on | ⬜ |
+| Require linear history | On (keeps history simple; pairs with squash merging) | ⬜ |
+| Bypass list | **Repository admin**, set to *For pull requests only*. You can merge your own PRs without an approval, but can't push straight to `main` | ⬜ |
 
-3. Leave everything else alone (TXT, MX and so on).
+Only people you add as collaborators can push to this repository; strangers never can. These rules also
+protect against your own accidental pushes.
 
-If GoDaddy refuses because "Website Builder is connected to this domain", disconnect the domain inside
-Website Builder first. That does **not** cancel the Website Builder plan.
+**Working with these rules on:**
+```
+git switch -c update-dive-trips          # new branch for the change
+# ...edit, then:
+make build
+git add -A && git commit -m "Add dive trips page"
+git push -u origin update-dive-trips
+gh pr create --fill                      # or open the pull request on github.com
+gh pr merge --squash --delete-branch     # after the green check
+git switch main && git pull
+```
 
-### Step 7: Set the custom domain on GitHub
-Repo → **Settings → Pages → Custom domain** → `bakersfieldscubacenter.com` → **Save**.
-- This adds a `CNAME` file to the repository. On this computer, run `git pull` afterwards.
-- Wait for the DNS check to pass (minutes to a few hours), then tick **Enforce HTTPS**. The certificate can
-  take up to a day.
-- Check that `https://bakersfieldscubacenter.com` and `https://www.bakersfieldscubacenter.com` both load the
-  new site. `www` forwards to the main address automatically.
+### Keep outsiders out (repo → Settings → General)
+| Setting | Value | Why | |
+|---|---|---|---|
+| Collaborators (Settings → Collaborators) | Only `tonythor`. Add people only by name | Nobody else can push | ✅ |
+| Issues | Off | A website doesn't need public bug reports or spam | ⬜ |
+| Wikis | Off | Not used; anyone signed in could edit a public wiki unless restricted | ⬜ |
+| Projects | Off | Not used | ⬜ |
+| Discussions | Off | Not used | ✅ |
+| Pull requests from outsiders | Allowed by GitHub on any public repo; they can't merge, and you can close them | — | ✅ |
+| Allow merge commits / rebase merging | Off | Squash only keeps one tidy commit per change | ⬜ |
+| Allow squash merging | On | | ✅ |
+| Automatically delete head branches | On | Cleans up after each merged PR | ⬜ |
+| Temporary interaction limits (Settings → Moderation options) | Use only if strangers start spamming: *Limit to prior contributors* for up to 6 months | Emergency brake | — |
 
-### Step 8: Re-test on the real address
-Repeat the step 3 checklist on `https://bakersfieldscubacenter.com`.
+### GitHub Actions (repo → Settings → Actions → General)
+| Setting | Value | |
+|---|---|---|
+| Actions permissions | **Allow GitHub's own actions only** (the site check uses only `actions/checkout` and `actions/setup-python`) | ⬜ |
+| Fork pull request workflows | **Require approval for all external contributors**, so outsiders' pull requests can't run code | ⬜ |
+| Workflow permissions | **Read** repository contents | ✅ |
+| Allow Actions to create and approve pull requests | Off | ✅ |
 
-### Step 9: Tell Google
-1. **Google Search Console** (search.google.com/search-console) → Add property → **URL prefix** →
-   `https://bakersfieldscubacenter.com/` → choose the **HTML tag** method and copy the code inside
-   `content="…"`.
-2. Paste the code into `_seo/seo.json` → `site.verification.google`, then run `make build`, commit and push.
-   Click **Verify** in Search Console.
-3. **Sitemaps** → submit `sitemap.xml`.
-4. **URL Inspection** → check a couple of old addresses (e.g. `/admin-nitrox`) and the home page.
-5. Optional: do the same in **Bing Webmaster Tools** (it can import from Search Console).
+### Security (repo → Settings → Advanced Security)
+| Setting | Value | |
+|---|---|---|
+| Secret scanning + push protection | On (free for public repos; blocks accidentally pushing passwords or keys) | ⬜ |
+| Private vulnerability reporting | Optional | — |
 
-### Step 10: Update links elsewhere
-Make sure these point to `https://bakersfieldscubacenter.com`: the Google listing, Facebook, the PADI Dive
-Shop Locator and Yelp. Use the same name, address, phone and hours on all of them (see section 2).
-
-### Step 11: Cancel GoDaddy Website Builder (wait 1–2 weeks)
-Once the new site has been live and working for a week or two, and the GoDaddy events and contacts have been
-saved (section 1), cancel **Website Builder only**. **Keep the domain** and its auto-renew.
+### Account and domain safety
+| Where | Setting | |
+|---|---|---|
+| GitHub → profile picture → Settings → Pages | **Verified domain** `bakersfieldscubacenter.com` (add the TXT record GitHub shows, then click Verify). Stops anyone else attaching the domain to their GitHub site | ⬜ |
+| GitHub → Settings → Password and authentication | Two-factor authentication on | ⬜ check |
+| GoDaddy → Domains → bakersfieldscubacenter.com | **Auto-renew on** (expires 2027-09-23) and **Domain lock on** (blocks transfers) | ⬜ check |
+| GoDaddy account | Two-step verification on. Contact email is one the shop still reads | ⬜ check |
 
 ### If something goes wrong
-- **Site down after the DNS change:** put the two old `A` records back (76.223.105.230 and 13.248.243.5),
-  delete the new ones, and the GoDaddy site returns within about an hour.
-- **Red ✗ on a commit:** run `make build`, then commit and push again.
-- **A page looks wrong:** preview locally with `make serve` (http://localhost:8000) before pushing.
+- **Site down or broken after a change:** on GitHub, open the last merged pull request and click **Revert**, then
+  merge the revert. The site rolls back within a minute or two.
+- **Red ✗ on a pull request:** run `make build` locally, commit and push to the same branch.
+- **Emergency fallback to GoDaddy** (only until Website Builder is cancelled): replace the GoDaddy `A` records with
+  76.223.105.230 and 13.248.243.5 and delete the `AAAA` records.
+- **HTTPS warning in the browser:** Settings → Pages. If the domain shows an error, save the custom domain again
+  once and wait an hour.
 
 ---
 
-## 4. Change list
+## Done
 
-Plain-language list of every change and correction, newest first.
+Plain-language list of every change and correction, newest first, to go over with the shop.
 
 ### 2026-12-03
+
+#### Website went live on GitHub Pages
+- Moved off GoDaddy Website Builder. The site is now served free by GitHub Pages from the `main` branch.
+- GoDaddy DNS points the domain at GitHub (all 8 records listed in the settings section above).
+- Custom domain `bakersfieldscubacenter.com` with **HTTPS enforced**. The certificate covers both the bare and
+  `www` addresses and renews automatically.
+- `www.` and `http://` both forward to `https://bakersfieldscubacenter.com`.
+- Old GoDaddy addresses (e.g. `/home`, `/admin-nitrox`, `/elaina-garcia`) forward to the right new pages.
+- Google Search Console is verified by a DNS record on the domain.
+- The automatic "Site check" (broken links, missing titles) passes on every push.
 
 #### Facebook
 - **Added the shop's Facebook page** (facebook.com/bakersfieldscuba) to every page's footer and the
