@@ -181,6 +181,11 @@ Plain-language list of every change and correction, newest first, to go over wit
 
 ### 2026-12-04
 
+#### Link previews
+- When someone texts or posts a link to the home page, the preview now reads **"Bakersfield Scuba Center,
+  Bakersfield's PADI 5-Star Dive Shop"**. It used to show only "Scuba Classes & Dive Shop", because iMessage
+  dropped the shop name.
+
 #### Google Analytics
 - Installed **Google Tag Manager** (container `GTM-P4VD24HL`) on every page. Google Analytics 4
   (`G-3YTVC7Y85F`) runs inside it and counts visits, page views, scrolling, outbound links and form use.

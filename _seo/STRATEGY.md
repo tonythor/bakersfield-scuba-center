@@ -26,6 +26,9 @@ The script only ever touches the block between `<!-- SEO:BEGIN -->` and
 ### Fields per page (in `seo.json`)
 
 - `title`: shown as the blue link in Google. Aim for 50–60 characters, most important words first.
+- `og_title` (optional): the title shown when the page is shared by text message, Facebook, etc. Use it when the
+  Google title doesn't read well there. Avoid `|` or ` - ` next to the shop name, because iMessage strips the site name
+  when it's set off that way.
 - `description`: the grey text under the link. Aim for 120–160 characters and give people a reason to click.
 - `image`: the picture used when the page is shared (Facebook, iMessage). Defaults to the group photo.
 - `schema`: `Course`, `Person`, `AboutPage`, `ContactPage` or `CollectionPage`. Controls the structured data Google reads.
