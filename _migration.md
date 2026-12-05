@@ -47,12 +47,16 @@ published). Keep anything private out of it.
 - [ ] **Search Console:** make sure `sitemap.xml` is submitted (Sitemaps → add `sitemap.xml`), then check
       back in a week for errors under *Pages*.
 - [ ] **Bing Webmaster Tools** (optional): sign in and import the site from Search Console.
+- [ ] **Google Analytics:** after the Tag Manager change is live, open Analytics → *Reports → Realtime*, visit
+      the site on your phone, and confirm the visit shows up.
 - [ ] **Update the website link** on the Google listing, Facebook, the PADI Dive Shop Locator and Yelp to
       `https://bakersfieldscubacenter.com`, with the same name, phone and hours everywhere.
 - [ ] **Cancel GoDaddy Website Builder** on or after **2026-12-17** (two weeks after going live), once the
       GoDaddy events and contacts are saved. Cancel **Website Builder only**; keep the domain.
 
 ### Website ideas (next rounds)
+- [ ] Track **phone-number taps** and **Sign up** button clicks as key events in Google Analytics (set up
+      inside Tag Manager), so we can see which pages bring in customers.
 - [ ] "Review us on Google" buttons (needs the review link).
 - [ ] Contact form that sends directly instead of opening the visitor's email app (free Formspree link in `js/main.js`).
 - [ ] Publish upcoming classes as text Google can read, with event data for search results, built from the calendar.
@@ -174,6 +178,13 @@ git switch main && git pull
 ## Done
 
 Plain-language list of every change and correction, newest first, to go over with the shop.
+
+### 2026-12-04
+
+#### Google Analytics
+- Installed **Google Tag Manager** (container `GTM-P4VD24HL`) on every page. Google Analytics 4
+  (`G-3YTVC7Y85F`) runs inside it and counts visits, page views, scrolling, outbound links and form use.
+  New tracking can be added in Tag Manager without changing the website.
 
 ### 2026-12-03
 

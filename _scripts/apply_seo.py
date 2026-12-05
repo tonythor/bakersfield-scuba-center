@@ -289,7 +289,17 @@ class SEO:
             lines.append(f'<meta name="google-site-verification" content="{esc(ver["google"])}">')
         if ver.get("bing"):
             lines.append(f'<meta name="msvalidate.01" content="{esc(ver["bing"])}">')
-        ga = s.get("analytics", {}).get("ga4_measurement_id")
+        an = s.get("analytics", {})
+        gtm = an.get("gtm_container_id")
+        if gtm:
+            # Google Tag Manager container. Analytics and any other tags are set up inside
+            # tagmanager.google.com, not here.
+            lines += [
+                f'<script async src="https://www.googletagmanager.com/gtm.js?id={esc(gtm)}"></script>',
+                "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                "gtag('js',new Date());</script>",
+            ]
+        ga = an.get("ga4_measurement_id")
         if ga:
             lines += [
                 f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga)}"></script>',
@@ -460,6 +470,14 @@ def main():
                 warn.append(f"{slug}: image without alt text: {im.get('src')}")
         if inbound.get(slug, 0) == 0 and slug not in ("index", "404"):
             warn.append(f"{slug}: no other page links here (orphan page)")
+    an = seo.site.get("analytics", {})
+    if an.get("gtm_container_id") and not re.fullmatch(r"GTM-[A-Z0-9]+", an["gtm_container_id"]):
+        warn.append(f"analytics.gtm_container_id should look like GTM-XXXXXXX, not {an['gtm_container_id']}")
+    if an.get("ga4_measurement_id") and not re.fullmatch(r"G-[A-Z0-9]+", an["ga4_measurement_id"]):
+        warn.append(f"analytics.ga4_measurement_id should look like G-XXXXXXX, not {an['ga4_measurement_id']}")
+    if an.get("gtm_container_id") and an.get("ga4_measurement_id"):
+        warn.append("both gtm_container_id and ga4_measurement_id are set: if Analytics is also set up inside "
+                    "Tag Manager, every visit is counted twice. Use one or the other")
     for t, ss in titles.items():
         if len(ss) > 1:
             warn.append(f"duplicate title on {', '.join(ss)}: {t}")

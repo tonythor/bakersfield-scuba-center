@@ -36,7 +36,11 @@ The script only ever touches the block between `<!-- SEO:BEGIN -->` and
 ### Site-wide switches (`site` in `seo.json`)
 
 - `verification.google` / `verification.bing`: paste the code from Search Console / Bing Webmaster Tools.
-- `analytics.ga4_measurement_id`: paste a `G-XXXXXXX` ID to turn on Google Analytics on every page.
+- `analytics.gtm_container_id`: the Google Tag Manager container (`GTM-P4VD24HL`), on every page. Google
+  Analytics and other tags are added **inside Tag Manager** (tagmanager.google.com), so changing them needs no
+  website change.
+- `analytics.ga4_measurement_id`: only for adding Google Analytics directly, without Tag Manager. Leave it empty
+  while Tag Manager is in use, or every visit is counted twice.
 - `clean_urls`: `true` gives URLs like `/padi-open-water-course` (same as the old GoDaddy URLs).
 - `redirect_stubs`: `true` while hosted on GitHub Pages, which can't do real server redirects. Each old URL gets a tiny page (e.g. `home.html`) that forwards to the new one. Set it to `false` on Netlify, Cloudflare Pages or Apache, which use `_redirects` / `.htaccess` instead.
 
