@@ -44,7 +44,7 @@ The script only ever touches the block between `<!-- SEO:BEGIN -->` and
   website change.
 - `analytics.ga4_measurement_id`: only for adding Google Analytics directly, without Tag Manager. Leave it empty
   while Tag Manager is in use, or every visit is counted twice.
-- `clean_urls`: `true` gives URLs like `/padi-open-water-course` (same as the old GoDaddy URLs).
+- `clean_urls`: `true` gives URLs like `/padi-open-water-course` (same as the old GoDaddy URLs). Internal links must use the same form, root-relative (`href="/courses"`, `href="/"` for home), never `courses.html`; otherwise Google finds the `.html` copy, sees the canonical pointing elsewhere and reports it as an "Alternate page". `make check` flags `.html` links.
 - `redirect_stubs`: `true` while hosted on GitHub Pages, which can't do real server redirects. Each old URL gets a tiny page (e.g. `home.html`) that forwards to the new one. Set it to `false` on Netlify, Cloudflare Pages or Apache, which use `_redirects` / `.htaccess` instead.
 
 ## What's already done

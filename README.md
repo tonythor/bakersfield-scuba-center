@@ -57,7 +57,8 @@ images an `alt="…"` description.
 1. Copy the most similar page, e.g. `cp specialty-deep-diver.html specialty-night-diver.html`.
 2. Change its content inside `<main>`, including the breadcrumb and the `<h1>`.
 3. Add an entry for it under `pages` in `_seo/seo.json`, copying a neighbour's.
-4. Link to it from at least one other page (and the menu in `_layout/header.html` if it belongs there).
+4. Link to it from at least one other page (and the menu in `_layout/header.html` if it belongs there),
+   using the clean address without `.html`: `<a href="/specialty-night-diver">`.
 5. Run `make build`. The audit will tell you if anything is missing.
 
 **Remove or rename a page:** delete or rename the file, remove or rename its `seo.json` entry, and

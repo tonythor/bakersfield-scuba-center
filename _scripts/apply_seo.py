@@ -433,6 +433,9 @@ def main():
                 continue
             if t not in inbound and not h.startswith(("http", "#", "//")):
                 warn.append(f"{slug}: broken link -> {h}")
+            elif h.split("#")[0].endswith(".html") and not h.startswith(("http", "//")):
+                warn.append(f"{slug}: link to {h} should be the clean address "
+                            f"{'/' if t == 'index' else '/' + t} (matches the canonical URL Google indexes)")
             elif t != slug and t in inbound:
                 inbound[t] += 1
 
