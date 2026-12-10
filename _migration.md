@@ -46,6 +46,10 @@ published). Keep anything private out of it.
       auto-renew plus domain lock on at GoDaddy. See [Account and domain safety](#account-and-domain-safety).
 - [ ] **Search Console:** make sure `sitemap.xml` is submitted (Sitemaps → add `sitemap.xml`), then check
       back in a week for errors under *Pages*.
+- [ ] **Search Console, after the clean-links change is live:** open *Pages → Alternate page with proper
+      canonical tag → Validate fix*. Then use *URL inspection* on the clean address of a few key pages
+      (e.g. `https://bakersfieldscubacenter.com/padi-open-water-course`) and click *Request indexing*.
+      That report listing `.html` addresses is not an error in itself; it should shrink over a few weeks.
 - [ ] **Bing Webmaster Tools** (optional): sign in and import the site from Search Console.
 - [ ] **Google Analytics:** after the Tag Manager change is live, open Analytics → *Reports → Realtime*, visit
       the site on your phone, and confirm the visit shows up.
@@ -178,6 +182,17 @@ git switch main && git pull
 ## Done
 
 Plain-language list of every change and correction, newest first, to go over with the shop.
+
+### 2026-12-10
+
+#### Links match the addresses Google indexes
+- Search Console listed 17 pages as "Alternate page with proper canonical tag". Google had found them at
+  their `.html` addresses (e.g. `/tony-fraser.html`), because every menu and in-page link used those, while
+  each page tells Google its real address is the clean one (`/tony-fraser`). The mixed signals slow indexing.
+- Every link on the site now uses the clean address, the same one in the sitemap and canonical tags.
+  Old `.html` links people saved still work.
+- The site check now flags any new `.html` link, so this can't creep back.
+- The "page not found" page now loads its styles and photos correctly at any address depth.
 
 ### 2026-12-04
 

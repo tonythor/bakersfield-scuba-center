@@ -58,7 +58,8 @@ def main():
     for page in pages:
         path = os.path.join(SITE, page)
         doc = read(path)
-        h = header.replace(f'<a href="{page}">', f'<a href="{page}" aria-current="page">')
+        url = "/" if page == "index.html" else "/" + page[:-5]  # clean URL, as in the menu
+        h = header.replace(f'<a href="{url}">', f'<a href="{url}" aria-current="page">')
         new, ok1 = stamp(doc, "HEADER", h)
         new, ok2 = stamp(new, "FOOTER", footer)
         if not (ok1 and ok2):
